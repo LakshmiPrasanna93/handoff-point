@@ -30,6 +30,15 @@ It simulates 4,000 conversations, each with a confidence and a right or wrong an
 - **Cost, not accuracy, is the target.** "90% accurate" doesn't tell you where to set the bar. The price of being wrong does.
 - **Handed-over conversations pay twice**, for the AI's attempt and for the person. Leaving that out makes every agent look better than it is.
 
+## How it was made
+
+| | |
+|---|---|
+| **My contribution** | I chose the problem and the product direction, and decided what shipped. |
+| **Development** | AI-assisted, under my direction. |
+| **AI in the product** | **None.** It simulates an AI agent's confidence with a formula, and never calls a model. |
+| **Evidence and docs** | 10 tests, on simulated conversations. No PRD, and no real agent data yet. |
+
 ## What it can't do
 
 The conversations are simulated, so use the shape of the curve and not the exact figures. It uses one price for every mistake. Real mistakes range from harmless to very expensive, so risky topics need their own bar, or no AI at all.
