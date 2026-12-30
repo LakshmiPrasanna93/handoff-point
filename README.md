@@ -21,6 +21,30 @@ Then move the handoff point and watch the split between AI and people, the share
 
 **Sometimes the agent doesn't pay.** You pay for the AI on every conversation, including the ones it hands over. If people alone are cheaper, the page says so.
 
+## Why the cheapest point isn't always the right one
+
+At the default settings, the cheapest handoff point is 82% sure. At that point, 9% of the answers the AI gives are still wrong. The simulator accepts them because it prices every mistake at ₹400, and at that price they cost less than sending more conversations to people.
+
+That works when a mistake is cheap and easy to undo. It fails when one mistake can lock someone out of their account, move money or break a rule. An average hides that kind of harm, and it's hard to put an honest price on it. So decide how much risk is acceptable first, then look for the cheapest point within that limit.
+
+Three example policies, using the default settings:
+
+| Request type | Escalation policy | Handoff point | AI answers alone | Wrong AI answers | Cost each |
+|---|---|---|---|---|---|
+| **Routine information**, such as opening hours or how to find a setting | Cost-optimized threshold | 82% sure | 36% | 9% | ₹69 |
+| **Sensitive account changes**, such as a new email address or user role | Stricter quality gate: at most 5% of AI answers wrong | 94% sure | 19% | 5% | ₹74 |
+| **High-risk actions**, such as large refunds or deleting data | Mandatory human approval, however sure the AI is | Always hand over | 0% | None | ₹85 |
+
+In this simulation, the stricter gate costs about ₹5 more per conversation than the cheapest point, and human approval about ₹16 more. Its ₹85 is ₹80 for the person plus ₹5 for the AI's preparation. That is the price of the lower risk, and it's a business decision, not something the simulator can settle.
+
+Three rules make the policies work:
+
+- **The action sets the policy, not the AI.** Decide the request type from what is about to happen, using fixed rules. An agent that rates its own risk can talk itself into the easier policy.
+- **High confidence never skips a required approval.** The AI can prepare the action, but a person approves it before it happens.
+- **When the type is unclear, use the stricter policy.**
+
+The request types, the 5% limit and the costs are illustrative. All three rows use the same simulated conversations, so they compare policies, not real request types. The 94% also moves: across ten simulated samples, the 5% gate landed between 93% and 98%. A real team would set its limits with risk and compliance owners, and check them against its own conversations. The demo doesn't apply these policies for you, but you can see each row by moving the handoff point.
+
 ## How it works
 
 It simulates 4,000 conversations, each with a confidence and a right or wrong answer. Then it works out the cost at every possible handoff point from 0% to 100%, plus never letting the AI answer.
@@ -41,7 +65,7 @@ It simulates 4,000 conversations, each with a confidence and a right or wrong an
 
 ## What it can't do
 
-The conversations are simulated, so use the shape of the curve and not the exact figures. It uses one price for every mistake. Real mistakes range from harmless to very expensive, so risky topics need their own bar, or no AI at all.
+The conversations are simulated, so use the shape of the curve and not the exact figures. It uses one price for every mistake. Real mistakes range from harmless to very expensive, so risky requests need [their own policy](#why-the-cheapest-point-isnt-always-the-right-one). Those policies are written down here, not built into the demo.
 
 ## Run it
 
@@ -54,4 +78,4 @@ node --test
 ## What I'd add next
 
 - Loading real conversations with confidence and outcome
-- A separate handoff point for each type of question
+- A separate handoff point for each type of request in the demo, using the three policies above
